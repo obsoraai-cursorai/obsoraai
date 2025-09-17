@@ -1,0 +1,95 @@
+# Obscuro Project - Cursor Rules
+
+## 🎯 Project Overview
+Obscuro is a React Native mobile application for video data labeling and monetization, built with Expo and integrated with Supabase backend services.
+
+## 🧠 AI Labeling System - DINOv2 Integration
+
+### Core Requirements
+- **Model**: Use DINOv2 from Hugging Face Spaces (https://huggingface.co/spaces/facebook/dinov2)
+- **Frame Processing**: Extract first 3 frames from uploaded videos in JPG format
+- **API Integration**: POST frames to Hugging Face Spaces API using `multipart/form-data`
+- **Data Processing**: Handle labels, bounding boxes, and confidence values from API responses
+- **Quality Control**: Filter results with confidence < 0.8 and remove duplicate labels
+- **Metadata Integration**: Add cleaned AI labels to frame metadata
+- **User Display**: Show AI results in frame viewer (labels and bounding boxes)
+
+### Technical Specifications
+- **Confidence Threshold**: 0.8 (filter out low-confidence results)
+- **Frame Format**: JPG
+- **API Method**: POST with multipart/form-data
+- **Integration Point**: Trigger after backend/video processing pipeline
+- **Environment Support**: Hugging Face token configuration in .env
+
+## 🏗️ Architecture Guidelines
+
+### Code Structure
+- Follow React Native best practices
+- Use TypeScript for type safety
+- Implement proper error handling and loading states
+- Use Supabase for backend services (not local APIs)
+- Maintain consistent component structure
+
+### Component Standards
+- Reusable Button, Card, and navigation components
+- Dark theme with blue color scheme (#0A0F1C, #1E293B, #3B82F6)
+- Proper spacing using 4px base unit scale
+- Responsive design for iOS and Android
+
+### State Management
+- Use React Context for authentication (AuthContext)
+- Implement proper loading and error states
+- Handle async operations gracefully
+
+## 🔧 Development Rules
+
+### File Naming
+- Use PascalCase for components (e.g., `LoginScreen.tsx`)
+- Use camelCase for utilities and functions
+- Follow React Native naming conventions
+
+### Import Organization
+- React imports first
+- Third-party libraries
+- Local components and utilities
+- Types and interfaces
+
+### Error Handling
+- Always implement try-catch blocks for API calls
+- Show user-friendly error messages
+- Implement proper fallback states
+
+### Performance
+- Optimize image and video processing
+- Implement proper loading states
+- Use React.memo for expensive components when needed
+
+## 🚫 What NOT to Do
+- Don't use local APIs (use Supabase)
+- Don't hardcode API keys or sensitive data
+- Don't skip error handling
+- Don't ignore TypeScript errors
+- Don't create components without proper loading states
+
+## ✅ What to Always Do
+- Test API integrations thoroughly
+- Implement proper loading states
+- Handle edge cases and errors
+- Use TypeScript types for all data structures
+- Follow the established design system
+- Integrate with existing Supabase backend
+
+## 🔗 Key Dependencies
+- React Native 0.72.6
+- Expo 49.0.15
+- TypeScript 5.1.3
+- Supabase client
+- Expo Camera and Image Picker
+- React Navigation 6.x
+
+## 📱 Screen-Specific Rules
+- **LoginScreen**: Handle authentication states properly
+- **VideoScreen**: Implement frame extraction and AI labeling
+- **LibraryScreen**: Display AI-labeled frames with metadata
+- **DashboardScreen**: Show AI labeling progress and results
+- **ProfileScreen**: Display user's AI labeling statistics
